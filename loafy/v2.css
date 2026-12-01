@@ -1,0 +1,238 @@
+/* Base v2 das 5 moedas. Fundo escuro, um objeto luminoso no hero (a moeda com o
+   personagem) e a mecânica desenhada ao vivo num canvas atrás dela.
+   Referências: Burncoin/Boron (fundo preto, objeto de luz, frase da mecânica),
+   Ripen (trilho de cartões inclinados), HUSH (moeda como objeto), Floema (easing).
+   Regra: o texto nunca nasce invisível. Animação só desloca, nunca esconde. */
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plexmono.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --in:cubic-bezier(.16,1,.3,1);      /* entrada: expo out */
+  --out:cubic-bezier(.7,0,.84,0);     /* saída: mais rápida */
+  --move:cubic-bezier(.65,0,.35,1);   /* de A para B */
+  --dur:.8s;
+  --display:"Bricolage",ui-sans-serif,system-ui,sans-serif;
+  --body:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Plex Mono",ui-monospace,Menlo,monospace;
+  --ink:#F3F1EC;
+  --ink-2:color-mix(in srgb,var(--ink) 62%,transparent);
+  --ink-3:color-mix(in srgb,var(--ink) 34%,transparent);
+  --line:color-mix(in srgb,var(--ink) 12%,transparent);
+  --glass:color-mix(in srgb,var(--ink) 5%,transparent);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--a);color:var(--bg)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--a);color:var(--bg);padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+
+/* faixa de cima: a mecânica dita em loop */
+.ticker{position:relative;z-index:6;height:34px;overflow:hidden;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px)}
+.ticker .run{display:flex;width:max-content;animation:run 38s linear infinite}
+.ticker span{display:flex;align-items:center;gap:10px;padding:0 22px;height:34px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
+.ticker span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* topo */
+.nav{position:absolute;top:34px;inset-inline:0;z-index:6}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand i{width:34px;height:34px;border-radius:50%;background:var(--coin-face);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--a) 70%,#fff),0 0 18px color-mix(in srgb,var(--a) 50%,transparent);overflow:hidden}
+.brand i img{width:100%;height:100%;transform:scale(1.25) translateY(4%)}
+.brand small{font-family:var(--mono);font-weight:500;font-size:.7rem;color:var(--a);letter-spacing:.06em}
+.links{display:flex;gap:28px;font-size:.9rem;color:var(--ink-2)}
+.links a{position:relative;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--in)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.side{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--a);animation:blink 1.6s var(--move) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:.98rem;white-space:nowrap;transition:transform .5s var(--in),box-shadow .5s var(--in),background .25s}
+.btn.main{background:var(--a);color:var(--bg);box-shadow:0 0 0 0 transparent}
+.btn.main:hover{box-shadow:0 10px 40px -8px var(--a);transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);background:var(--glass)}
+.btn.ghost:hover{border-color:var(--ink-3);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn .arr{transition:transform .5s var(--in)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.sm{height:40px;padding:0 18px;font-size:.88rem}
+.btn[aria-disabled="true"]{cursor:default}
+
+/* hero: canvas da mecânica + moeda + frase */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
+.hero canvas.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:130px 0 110px}
+.kicker{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--a) 40%,transparent);background:color-mix(in srgb,var(--a) 8%,transparent);color:var(--a);font-family:var(--mono);font-size:.72rem;letter-spacing:.05em}
+h1{margin-top:26px;font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,6.4vw,6.2rem);line-height:.9;letter-spacing:-.045em}
+h1 .l{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.1em}
+h1 .l > span{display:inline-block}
+h1 .l.hl{color:var(--a);text-shadow:0 0 60px color-mix(in srgb,var(--a) 45%,transparent)}
+.lede{margin-top:26px;max-width:44ch;font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.55;color:var(--ink-2)}
+.lede b{color:var(--ink);font-weight:650}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+/* a moeda */
+.coin-stage{position:relative;justify-self:center;width:min(500px,86vw);aspect-ratio:1;perspective:1100px}
+.coin{position:absolute;inset:9%;border-radius:50%;transform-style:preserve-3d;transition:transform .9s var(--in);will-change:transform}
+.coin .face{position:absolute;inset:0;border-radius:50%;background:var(--coin-face);box-shadow:
+  inset 0 0 0 10px var(--coin-rim),
+  inset 0 0 0 13px color-mix(in srgb,#fff 45%,var(--coin-rim)),
+  inset 0 -30px 60px -10px color-mix(in srgb,#000 35%,transparent),
+  inset 0 26px 50px -20px color-mix(in srgb,#fff 70%,transparent),
+  0 40px 120px -30px var(--a),
+  0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent);overflow:hidden}
+.coin .face img{position:absolute;inset:8%;width:84%;height:84%}
+.coin .shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,#fff 55%,transparent) 48%,transparent 60%);mix-blend-mode:soft-light;background-size:250% 100%;animation:shine 6s var(--move) infinite}
+@keyframes shine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.coin-stage .halo{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%);animation:breathe 4.5s var(--move) infinite;z-index:-1}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.7}}
+.coin-tag{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);font-family:var(--mono);font-size:.72rem;color:var(--ink-2);white-space:nowrap}
+.coin-tag em{font-style:normal;color:var(--a)}
+
+/* faixa de prova no pé do hero */
+.proofbar{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px)}
+.proofbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;min-height:58px;padding:10px 0;font-size:.82rem;color:var(--ink-2)}
+.proofbar .chk{display:flex;gap:18px;flex-wrap:wrap}
+.proofbar .chk span{display:flex;align-items:center;gap:7px}
+.proofbar .chk span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--a);background:radial-gradient(circle,var(--a) 0 3px,transparent 3.5px)}
+.proofbar code{font-family:var(--mono);font-size:.74rem}
+
+/* entrada do hero: feita no motor.js com WAAPI sem fill. Se o JS ou o rAF não
+   rodarem, o texto já está no lugar. */
+
+/* seções */
+section{position:relative}
+.sec{padding:140px 0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+h2{margin-top:16px;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.6vw,5rem);line-height:.92;letter-spacing:-.04em;max-width:16ch}
+h2 em{font-style:normal;color:var(--a)}
+.sub{margin-top:20px;max-width:52ch;font-size:1.1rem;line-height:1.6;color:var(--ink-2)}
+
+/* trilho de passos: cartões inclinados que correm com a rolagem (Ripen) */
+.rail{height:300vh}
+.rail .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rail .track{display:flex;gap:28px;padding-left:max(24px,calc((100vw - 1240px)/2));margin-top:56px;will-change:transform;perspective:1400px}
+.step{flex:none;width:min(440px,78vw);aspect-ratio:4/5;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 7%,transparent),color-mix(in srgb,var(--ink) 2%,transparent));border:1px solid var(--line);transform:rotateY(-8deg) rotateZ(-1.5deg);transition:transform .9s var(--in),border-color .4s;overflow:hidden;position:relative}
+.step:hover{transform:rotateY(0) rotateZ(0) translateY(-6px);border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.step .n{font-family:var(--display);font-weight:800;font-size:5.5rem;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--a) 70%,transparent)}
+.step h3{font-family:var(--display);font-weight:750;font-size:2rem;line-height:1;letter-spacing:-.03em}
+.step p{margin-top:12px;color:var(--ink-2);line-height:1.55}
+.step .viz{position:absolute;right:-10%;top:12%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 22%,transparent),transparent);pointer-events:none}
+.step.last{background:var(--a);color:var(--bg);border-color:transparent}
+.step.last p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.step.last .n{-webkit-text-stroke-color:var(--bg)}
+.rail .bar{margin:44px auto 0;width:min(1240px,100% - 48px);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.rail .bar i{display:block;height:100%;background:var(--a);transform-origin:left;transform:scaleX(0)}
+
+/* feed */
+.feed-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.term{border-radius:24px;border:1px solid var(--line);background:color-mix(in srgb,#000 35%,var(--bg));overflow:hidden;box-shadow:0 30px 120px -50px var(--a)}
+.term .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+.term .head .demo{color:var(--bg);background:var(--a);padding:3px 9px;border-radius:999px;font-weight:500}
+.rows{height:420px;overflow:hidden;position:relative;mask-image:linear-gradient(#000 70%,transparent)}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--ink-2);animation:row-in .7s var(--in) both}
+.row:first-child{background:color-mix(in srgb,var(--a) 9%,transparent)}
+.row .k{color:var(--a)}
+.row .v{color:var(--ink);font-weight:500}
+@keyframes row-in{from{transform:translateY(-100%)}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.stat{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--glass)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:2.4rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+.note{margin-top:18px;font-size:.88rem;color:var(--ink-3);line-height:1.5}
+
+/* brinquedo */
+.toy{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.toy-box{position:relative;aspect-ratio:1;border-radius:32px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--a) 16%,transparent),transparent 65%),color-mix(in srgb,#000 25%,var(--bg));overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.toy-box canvas{position:absolute;inset:0;width:100%;height:100%}
+.toy-ui{position:absolute;inset:auto 0 0;padding:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.toy-ui .big{font-family:var(--display);font-weight:800;font-size:3rem;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.toy-ui .small{font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+.toy-ui .btn{pointer-events:auto}
+.toy-msg{min-height:3.2em;margin-top:22px;font-size:1.15rem;line-height:1.5;color:var(--ink)}
+
+/* prova do dia 1 */
+.checks{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.check{padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--glass);transition:border-color .4s,transform .6s var(--in)}
+.check:hover{border-color:color-mix(in srgb,var(--a) 45%,transparent);transform:translateY(-4px)}
+.check .st{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--a)}
+.check .st::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--a)}
+.check h4{margin-top:16px;font-family:var(--display);font-weight:750;font-size:1.35rem;letter-spacing:-.02em}
+.check p{margin-top:8px;font-size:.93rem;line-height:1.55;color:var(--ink-2)}
+
+/* rodapé */
+.end{padding:160px 0 40px;text-align:center;overflow:hidden;position:relative}
+.end h2{margin-inline:auto;max-width:14ch;font-size:clamp(3rem,9vw,8.4rem)}
+.end .cta{justify-content:center}
+.risk{margin:90px auto 0;max-width:72ch;font-size:.85rem;line-height:1.6;color:var(--ink-3)}
+.foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-3)}
+
+/* aviso */
+.toast{position:fixed;left:50%;bottom:22px;z-index:30;visibility:hidden;transform:translate(-50%,calc(100% + 40px));padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;max-width:calc(100% - 32px);transition:transform .5s var(--in)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+
+/* revelação ao rolar: só deslocamento (nunca opacidade 0) */
+.js .rv{transform:translateY(28px);transition:transform 1s var(--in)}
+.js .rv.seen{transform:none}
+
+@media (max-width:980px){
+  .links{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding:128px 0 150px;text-align:left}
+  .coin-stage{order:-1;width:min(330px,74vw)}
+  .feed-wrap,.toy{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  .rail{height:auto}
+  .rail .pin{position:static;height:auto;padding:110px 0}
+  .rail .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:24px;transform:none!important;scrollbar-width:none}
+  .step{scroll-snap-align:start;transform:none}
+  .rail .bar{display:none}
+  .proofbar{position:relative}
+  .hero .wrap{padding-bottom:48px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .nav .pill{display:none}
+  .checks{grid-template-columns:1fr}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .proofbar .wrap>code{display:none}
+  .sec{padding:100px 0}
+  .stat b{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{transform:none}
+}
+
+/* imagem do personagem dentro do brinquedo */
+.toy-img{position:absolute;left:50%;top:44%;width:46%;height:46%;margin:-23% 0 0 -23%;pointer-events:none;transform-origin:50% 90%;filter:drop-shadow(0 20px 40px color-mix(in srgb,var(--a) 35%,transparent));transition:transform .12s}
+[data-toy]{cursor:pointer}
+/* GM Toast: a moeda pula às 9h (esticar e comprimir) */
+.coin-stage.pop .coin{animation:pop .9s var(--in)}
+@keyframes pop{0%{transform:translateY(0) scale(1,1)}12%{transform:translateY(6px) scale(1.06,.92)}38%{transform:translateY(-34px) scale(.95,1.07)}70%{transform:translateY(0) scale(1.03,.97)}100%{transform:none}}
+
+/* ícone de cada passo: o desenho da mecânica, animado em loop curto */
+.step .ico{position:absolute;right:26px;top:26px;width:44%;aspect-ratio:1;color:var(--a);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--a) 45%,transparent))}
+.step.last .ico{color:var(--bg);filter:none}
+.step .face-ico{border-radius:50%;background:var(--coin-face);box-shadow:inset 0 0 0 6px var(--coin-rim),0 20px 50px -20px #000;padding:6%}
+.step .dash{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.step .orb{transform-origin:100px 100px;animation:orbit 4s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.step .flame{transform-origin:100px 90px;animation:flick 1.2s var(--move) infinite alternate}
+@keyframes flick{to{transform:scale(.88,1.1)}}
+.step .wave{transform-origin:100px 100px;animation:wave 2.4s var(--in) infinite}
+.step .wave.w2{animation-delay:1.2s}
+@keyframes wave{from{transform:scale(.4);opacity:1}to{transform:scale(2.1);opacity:0}}

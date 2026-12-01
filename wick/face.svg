@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+  <filter id="mao" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="5"/>
+    <feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g filter="url(#mao)" stroke="#2B2118" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="500" cy="890" rx="230" ry="34" fill="#2B2118" opacity="0.12" stroke="none"/><path d="M500 805 L500 885" fill="none" stroke-width="12"/><path d="M395 395 Q395 375 415 375 L585 375 Q605 375 605 395 L605 790 Q605 810 585 810 L415 810 Q395 810 395 790 Z" fill="#2FA36B"/><path d="M500 375 L500 312" fill="none" stroke-width="12"/><path d="M500 120 C565 210 585 262 565 305 C545 348 455 348 435 305 C415 262 435 210 500 120 Z" fill="#F26B1D" stroke-width="12"/><path d="M500 210 C530 252 536 282 521 304 C506 324 494 324 479 304 C464 282 470 252 500 210 Z" fill="#FFD25A" stroke="none"/><path d="M445 525 Q467 500 489 525 M511 525 Q533 500 555 525" fill="none" stroke-width="12"/><path d="M458 575 Q500 618 542 575" fill="none" stroke-width="12"/><path d="M370 200 L340 180 M630 200 L660 180 M352 280 L318 280 M648 280 L682 280" fill="none" stroke="#F26B1D" stroke-width="12"/>
+</g>
+</svg>

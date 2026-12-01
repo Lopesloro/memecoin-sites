@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+  <filter id="mao" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9"/>
+    <feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g filter="url(#mao)" stroke="#2B2118" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="500" cy="880" rx="300" ry="34" fill="#2B2118" opacity="0.12" stroke="none"/><g class="torrada"><path d="M372 480 L372 235 C372 175 422 155 452 175 C482 145 518 145 548 175 C578 155 628 175 628 235 L628 480 Z" fill="#E9B064"/><path d="M398 470 L398 250 C398 210 432 195 456 210 C482 188 518 188 544 210 C568 195 602 210 602 250 L602 470 Z" fill="#F6D08E" stroke="none"/><text x="500" y="365" text-anchor="middle" font-family="Arial Rounded MT Bold, Helvetica, Arial, sans-serif" font-weight="900" font-size="130" fill="#8A4B1A" stroke="none">gm</text></g><g class="pulo"><path d="M330 210 L300 190 M670 210 L700 190 M318 290 L285 290 M682 290 L715 290" fill="none" stroke-width="12"/></g><path d="M255 525 C255 475 295 445 345 445 L655 445 C705 445 745 475 745 525 L745 805 Q745 835 715 835 L285 835 Q255 835 255 805 Z" fill="#D7D9DB"/><path d="M255 710 L745 710 L745 750 L255 750 Z" fill="#B87333"/><path d="M360 460 L640 460" fill="none" stroke-width="24"/><path d="M745 565 L800 565 L800 610 L745 610" fill="#B87333" stroke-width="12"/><circle cx="430" cy="600" r="18" fill="#2B2118" stroke="none"/><circle cx="570" cy="600" r="18" fill="#2B2118" stroke="none"/><path d="M455 645 Q500 680 545 645" fill="none" stroke-width="12"/><path d="M300 835 L300 870 M700 835 L700 870" fill="none" stroke-width="16"/>
+</g>
+</svg>

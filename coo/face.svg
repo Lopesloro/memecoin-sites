@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+  <filter id="mao" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g filter="url(#mao)" stroke="#2B2118" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="500" cy="880" rx="280" ry="34" fill="#2B2118" opacity="0.12" stroke="none"/><path d="M470 780 L455 865 M455 865 L420 875 M455 865 L470 885 M455 865 L490 870" fill="none" stroke="#D9614E" stroke-width="16"/><path d="M580 780 L590 865 M590 865 L555 875 M590 865 L605 885 M590 865 L625 870" fill="none" stroke="#D9614E" stroke-width="16"/><path d="M300 640 C300 520 400 470 520 480 C640 490 760 560 800 650 L880 705 L785 705 C740 765 640 795 520 795 C400 795 300 745 300 640 Z" fill="#9EA3AA"/><path d="M470 560 C580 540 700 590 765 672 C665 705 560 695 480 652 Z" fill="#7E838B"/><path d="M560 600 Q620 610 660 650 M600 585 Q660 600 700 640" fill="none" stroke-width="12"/><path d="M318 560 C305 505 320 465 352 445 L462 452 C478 485 478 525 465 565 Z" fill="#3E8E6E"/><g transform="translate(0 75)"><circle cx="395" cy="330" r="88" fill="#9EA3AA"/><circle cx="372" cy="318" r="26" fill="#E9822E" stroke-width="9"/><circle cx="381" cy="320" r="10" fill="#2B2118" stroke="none"/><path d="M338 282 L405 292" fill="none" stroke-width="12"/><path d="M310 342 L248 362 L312 376 Z" fill="#5A5F66" stroke-width="10"/><path d="M303 338 Q318 326 328 345" fill="#F3F0EA" stroke-width="8"/><path d="M150 330 L268 356 L264 376 L146 350 Z" fill="#F2C14E" stroke-width="10"/></g>
+</g>
+</svg>

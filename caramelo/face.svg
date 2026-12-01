@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+  <filter id="mao" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11"/>
+    <feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g filter="url(#mao)" stroke="#2B2118" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="500" cy="895" rx="320" ry="34" fill="#2B2118" opacity="0.12" stroke="none"/><g class="rabo"><path d="M640 800 C760 790 790 690 735 640" fill="none" stroke-width="56"/><path d="M640 800 C760 790 790 690 735 640" fill="none" stroke="#C8833A" stroke-width="28"/></g><path d="M355 880 C325 730 360 570 500 545 C640 570 675 730 645 880 Z" fill="#C8833A"/><path d="M445 600 C472 650 528 650 555 600 C578 700 560 800 500 822 C440 800 422 700 445 600 Z" fill="#FFFFFF"/><path d="M455 700 Q448 800 452 850 M545 700 Q552 800 548 850" fill="none" stroke-width="10"/><ellipse cx="445" cy="872" rx="46" ry="24" fill="#FFFFFF"/><ellipse cx="555" cy="872" rx="46" ry="24" fill="#FFFFFF"/><path d="M435 862 L435 882 M455 862 L455 882 M545 862 L545 882 M565 862 L565 882" fill="none" stroke-width="7"/><path d="M370 330 L325 185 L455 255 Z" fill="#A8692C"/><path d="M630 330 L675 185 L545 255 Z" fill="#A8692C"/><path d="M325 185 L300 250 L352 232" fill="#A8692C" stroke-width="12"/><path d="M340 385 C340 275 420 225 500 225 C580 225 660 275 660 385 C660 485 590 565 500 565 C410 565 340 485 340 385 Z" fill="#C8833A"/><ellipse cx="500" cy="465" rx="96" ry="72" fill="#FFFFFF"/><ellipse cx="438" cy="322" rx="22" ry="12" fill="#A8692C" stroke="none"/><ellipse cx="562" cy="322" rx="22" ry="12" fill="#A8692C" stroke="none"/><circle cx="440" cy="368" r="21" fill="#2B2118" stroke="none"/><circle cx="560" cy="368" r="21" fill="#2B2118" stroke="none"/><circle cx="447" cy="361" r="6" fill="#FFFFFF" stroke="none"/><circle cx="567" cy="361" r="6" fill="#FFFFFF" stroke="none"/><path d="M468 425 Q500 408 532 425 Q516 456 500 458 Q484 456 468 425 Z" fill="#2B2118" stroke-width="8"/><path d="M485 492 Q500 540 518 492 Z" fill="#E8746A" stroke-width="10"/><path d="M500 458 L500 480 M500 480 Q474 500 452 484 M500 480 Q526 500 548 484" fill="none" stroke-width="10"/>
+</g>
+</svg>
